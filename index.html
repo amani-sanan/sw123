@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Anood's Store</title>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+</head>
+<body>
+  <h1>Add p</h1>
+
+  <form id="productForm">
+    <input type="text" id="productName" placeholder="Product Name" required /><br /><br />
+    <input type="number" id="productPrice" placeholder="Price" required /><br /><br />
+    <button type="submit">Add Productttt</button>
+  </form>
+
+  <script>
+    const firebaseConfig = {
+  apiKey: "AIzaSyDV6iyNx_O8GxnmxFmuVDhXm7EAYTztReo",
+  authDomain: "first-62a5f.firebaseapp.com",
+  projectId: "first-62a5f",
+  storageBucket: "first-62a5f.firebasestorage.app",
+  messagingSenderId: "269935385170",
+  appId: "1:269935385170:web:623e20fc0727e148269d8b"
+};
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // التعامل مع الفورم
+    const form = document.getElementById("productForm");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      console.log("Form submitted!"); // << هذه الرسالة ستظهر في Console لتأكيد عمل الحدث
+
+      const name = document.getElementById("productName").value;
+      const price = parseFloat(document.getElementById("productPrice").value);
+
+      try {
+        await db.collection("products").add({ name, price });
+        alert("✅ Product added successfully!");
+        form.reset();
+      } catch (err) {
+        alert("❌ Error: " + err.message);
+      }
+    });
+  </script>
+</body>
+</html>
